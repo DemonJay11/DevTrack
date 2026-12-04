@@ -143,15 +143,15 @@ Request
 
 **Success — `POST /api/issues/` (201 Created)**
 
-![POST issue success](screenshots/post-issue-success.png)
+![POST issue success](screenshots/post-issue-success.jpg)
 
 **Failure — `POST /api/issues/` with empty title (400 Bad Request)**
 
-![POST issue failure](screenshots/post-issue-failure.png)
+![POST issue failure](screenshots/post-issue-failure.jpg)
 
 **Failure — `GET /api/issues/?id=99` (404 Not Found)**
 
-![GET issue not found](screenshots/get-issue-not-found.png)
+![GET issue not found](screenshots/get-issue-not-found.jpg)
 
 ## Design decision: validation lives in the classes, the view only picks the class
 
