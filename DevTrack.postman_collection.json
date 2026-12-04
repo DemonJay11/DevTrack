@@ -1,0 +1,128 @@
+{
+  "info": {
+    "name": "DevTrack API",
+    "description": "Requests for every DevTrack endpoint, with success and failure cases. Run them top to bottom on fresh (empty) issues.json / reporters.json.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000/api" }
+  ],
+  "item": [
+    {
+      "name": "Reporters",
+      "item": [
+        {
+          "name": "Create reporter (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/reporters/",
+            "body": { "mode": "raw", "raw": "{\n  \"id\": 1,\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"team\": \"backend\"\n}" }
+          }
+        },
+        {
+          "name": "Create reporter - invalid email (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/reporters/",
+            "body": { "mode": "raw", "raw": "{\n  \"id\": 2,\n  \"name\": \"Ben Lee\",\n  \"email\": \"not-an-email\",\n  \"team\": \"frontend\"\n}" }
+          }
+        },
+        {
+          "name": "Get all reporters (200)",
+          "request": { "method": "GET", "url": "{{base_url}}/reporters/" }
+        },
+        {
+          "name": "Get reporter by id (200)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/reporters/?id=1", "host": ["{{base_url}}"], "path": ["reporters", ""], "query": [{ "key": "id", "value": "1" }] }
+          }
+        },
+        {
+          "name": "Get reporter by id - not found (404)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/reporters/?id=99", "host": ["{{base_url}}"], "path": ["reporters", ""], "query": [{ "key": "id", "value": "99" }] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Issues",
+      "item": [
+        {
+          "name": "Create critical issue (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/issues/",
+            "body": { "mode": "raw", "raw": "{\n  \"id\": 1,\n  \"title\": \"Login button not working on mobile\",\n  \"description\": \"Users on iOS 17 cannot tap the login button\",\n  \"status\": \"open\",\n  \"priority\": \"critical\",\n  \"reporter_id\": 1\n}" }
+          }
+        },
+        {
+          "name": "Create low priority issue (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/issues/",
+            "body": { "mode": "raw", "raw": "{\n  \"id\": 2,\n  \"title\": \"Typo in footer\",\n  \"description\": \"Copyright year is wrong\",\n  \"status\": \"resolved\",\n  \"priority\": \"low\",\n  \"reporter_id\": 1\n}" }
+          }
+        },
+        {
+          "name": "Create medium issue (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/issues/",
+            "body": { "mode": "raw", "raw": "{\n  \"id\": 3,\n  \"title\": \"Dashboard loads slowly\",\n  \"description\": \"Takes ~5s on first load\",\n  \"status\": \"in_progress\",\n  \"priority\": \"medium\",\n  \"reporter_id\": 1\n}" }
+          }
+        },
+        {
+          "name": "Create issue - empty title (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/issues/",
+            "body": { "mode": "raw", "raw": "{\n  \"id\": 4,\n  \"title\": \"\",\n  \"description\": \"No title\",\n  \"status\": \"open\",\n  \"priority\": \"high\",\n  \"reporter_id\": 1\n}" }
+          }
+        },
+        {
+          "name": "Create issue - invalid priority (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/issues/",
+            "body": { "mode": "raw", "raw": "{\n  \"id\": 4,\n  \"title\": \"Something\",\n  \"description\": \"Bad priority\",\n  \"status\": \"open\",\n  \"priority\": \"urgent\",\n  \"reporter_id\": 1\n}" }
+          }
+        },
+        {
+          "name": "Get all issues (200)",
+          "request": { "method": "GET", "url": "{{base_url}}/issues/" }
+        },
+        {
+          "name": "Get issue by id (200)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/issues/?id=1", "host": ["{{base_url}}"], "path": ["issues", ""], "query": [{ "key": "id", "value": "1" }] }
+          }
+        },
+        {
+          "name": "Get issue by id - not found (404)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/issues/?id=99", "host": ["{{base_url}}"], "path": ["issues", ""], "query": [{ "key": "id", "value": "99" }] }
+          }
+        },
+        {
+          "name": "Filter issues by status (200)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/issues/?status=open", "host": ["{{base_url}}"], "path": ["issues", ""], "query": [{ "key": "status", "value": "open" }] }
+          }
+        }
+      ]
+    }
+  ]
+}
